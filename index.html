@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>매우 개인적인 영어 작문 연습실</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .practice-item {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .practice-item:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .korean-text {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            font-weight: 500;
+            border-left: 4px solid #666;
+        }
+
+        .input-container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .english-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .english-input:focus {
+            outline: none;
+            border-color: #666;
+            background: white;
+            box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .english-input.correct {
+            border-color: #666;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        .english-input.incorrect {
+            border-color: #999;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .feedback.correct {
+            background: #f8f9fa;
+            color: #333;
+            border-left: 4px solid #666;
+        }
+
+        .feedback.incorrect {
+            background: #f8f9fa;
+            color: #333;
+            border-left: 4px solid #999;
+        }
+
+        .check-btn {
+            background: #666;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .check-btn:hover {
+            background: #555;
+        }
+
+        .sample-answer {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #666;
+        }
+
+        .sample-answer-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .score-board {
+            background: #666;
+            color: white;
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+
+        .add-sentence-form {
+            background: white;
+            border-radius: 6px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .add-sentence-form h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .add-sentence-form input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .add-btn {
+            background: #666;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .add-btn:hover {
+            background: #555;
+        }
+
+        .report-btn {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .report-btn:hover {
+            background: #138496;
+        }
+
+        .report-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .report-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .report-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .report-item {
+            background: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+        }
+
+        .report-rank {
+            font-weight: bold;
+            color: #dc3545;
+            font-size: 1.2rem;
+        }
+
+        .report-korean {
+            font-size: 1.1rem;
+            color: #333;
+            margin: 8px 0;
+        }
+
+        .report-english {
+            font-size: 0.95rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .report-stats {
+            font-size: 0.9rem;
+            color: #007bff;
+            margin-top: 8px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 1px solid #e0e0e0;
+            color: #999;
+            font-size: 0.8rem;
+        }
+
+        .copyright a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        .copyright a:hover {
+            color: #333;
+        }
+
+        .usage-guide {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .usage-toggle {
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #555;
+            border-bottom: 1px solid #e0e0e0;
+            user-select: none;
+            transition: background 0.2s ease;
+        }
+
+        .usage-toggle:hover {
+            background: #f0f0f0;
+        }
+
+        .usage-toggle::after {
+            content: " ▼";
+            float: right;
+            transition: transform 0.2s ease;
+        }
+
+        .usage-toggle.collapsed::after {
+            transform: rotate(-90deg);
+        }
+
+        .usage-content {
+            padding: 20px;
+            display: block;
+        }
+
+        .usage-content.hidden {
+            display: none;
+        }
+
+        .usage-content ul {
+            margin: 0;
+            padding-left: 0;
+            list-style: none;
+            text-align: left;
+        }
+
+        .usage-content li {
+            margin-bottom: 8px;
+            padding-left: 0;
+        }
+
+        .usage-content li:nth-last-child(2) {
+            margin-bottom: 8px;
+        }
+
+        .usage-content li:last-child {
+            margin-bottom: 0;
+            text-align: center;
+            margin-top: 12px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+        }
+
+        .edit-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-left: 5px;
+        }
+
+        .edit-btn:hover {
+            background: #0056b3;
+        }
+
+        .edit-form {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .edit-form input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .save-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-right: 5px;
+        }
+
+        .save-btn:hover {
+            background: #218838;
+        }
+
+        .cancel-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .cancel-btn:hover {
+            background: #5a6268;
+        }
+
+        .sentence-controls {
+            margin-top: 15px;
+            text-align: right;
+            position: relative;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #999;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .menu-dropdown {
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 100;
+            min-width: 120px;
+        }
+
+        .menu-dropdown.show {
+            display: block;
+        }
+
+        .menu-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.9rem;
+            transition: background 0.2s ease;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:hover {
+            background: #f8f9fa;
+        }
+
+        .menu-item.edit {
+            color: #007bff;
+        }
+
+        .menu-item.delete {
+            color: #dc3545;
+        }
+
+        /* 모바일 최적화 */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .korean-text {
+                font-size: 1.1rem;
+                padding: 12px;
+            }
+            
+            .english-input {
+                font-size: 16px;
+                padding: 12px;
+            }
+            
+            .check-btn {
+                width: 100%;
+                padding: 15px;
+                font-size: 1.1rem;
+            }
+            
+            .score-board {
+                font-size: 1rem;
+                padding: 15px;
+            }
+            
+            .sentence-controls {
+                margin-top: 10px;
+                text-align: right;
+            }
+            
+            .menu-btn {
+                font-size: 18px;
+                padding: 8px 12px;
+            }
+            
+            .menu-dropdown {
+                right: 10px;
+                min-width: 100px;
+            }
+            
+            .menu-item {
+                padding: 12px 15px;
+                font-size: 0.95rem;
+            }
+            
+            .edit-form input {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="usage-guide">
+            <div class="usage-toggle collapsed" onclick="toggleUsageGuide()">
+                [매우 개인적인 영어 작문 연습실 안내]
+            </div>
+            <div class="usage-content hidden">
+                <ul>
+                    <li>• 본인의 공부법에 최적화된 시스템 구축을 위해 Claude Sonnet 4 모델의 도움을 받아 만들었습니다.</li>
+                    <li>• 개인 기기의 localStorage에 DB가 생성되므로 여러분이 입력한 문장은 운영자조차 알 수 없습니다. 본 웹사이트는 단순히 포맷만 제공할 뿐입니다.</li>
+                    <li>• 같은 기기, 같은 브라우저에서만 데이터가 유지됩니다.</li>
+                    <li>• 결정적인 오류가 있다면 하단 메일로 제보해주세요.</li>
+                    <li>영어로 쏼라쏼라 말할 수 있는 그 날까지... 🙂‍↔️</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="score-board">
+            <div>오늘의 정답: <span id="correct-count">0</span> | 오답: <span id="incorrect-count">0</span> | 정답률: <span id="accuracy">0%</span></div>
+        </div>
+
+        <div class="add-sentence-form">
+            <h3>새 문장 추가하기</h3>
+            <input type="text" id="new-korean" placeholder="한국어 문장을 입력하세요">
+            <input type="text" id="new-english" placeholder="정답 영어 문장을 입력하세요">
+            <button class="add-btn" onclick="addNewSentence()">추가</button>
+            <button class="report-btn" onclick="showWrongAnswerReport()">📊 오답 리포트 보기</button>
+        </div>
+
+        <div id="practice-container">
+            <!-- 연습 문제들이 여기에 동적으로 생성됩니다 -->
+        </div>
+
+        <!-- 리포트 모달 -->
+        <div id="reportModal" class="report-modal">
+            <div class="report-content">
+                <button class="close-btn" onclick="closeReport()">&times;</button>
+                <div class="report-header">
+                    <h2>📊 오답 분석 리포트</h2>
+                    <p>가장 많이 틀린 문장들을 확인해보세요!</p>
+                </div>
+                <div id="reportContent">
+                    <!-- 리포트 내용이 여기에 생성됩니다 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 카피라이트 -->
+        <div class="copyright">
+            Programmed by Damien Chung 😶‍🌫️<br>
+            <a href="mailto:kyungdam.chung@gmail.com">kyungdam.chung@gmail.com</a>
+        </div>
+    </div>
+
+    <script>
+        let sentences = [];
+        let stats = {
+            correct: 0,
+            incorrect: 0,
+            date: new Date().toDateString()
+        };
+        let wrongAttempts = {};
+        let cumulativeWrongData = {}; // 누적 오답 데이터
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function isSameDay(date1, date2) {
+            return new Date(date1).toDateString() === new Date(date2).toDateString();
+        }
+
+        function loadData() {
+            const savedSentences = localStorage.getItem('englishPracticeSentences');
+            const savedStats = localStorage.getItem('englishPracticeStats');
+            const savedWrongAttempts = localStorage.getItem('englishPracticeWrongAttempts');
+            const savedCumulativeWrong = localStorage.getItem('englishPracticeCumulativeWrong');
+            
+            if (savedSentences) {
+                sentences = JSON.parse(savedSentences);
+                sentences = shuffleArray(sentences);
+            }
+            
+            if (savedStats) {
+                const loadedStats = JSON.parse(savedStats);
+                if (!isSameDay(loadedStats.date, new Date())) {
+                    stats = {
+                        correct: 0,
+                        incorrect: 0,
+                        date: new Date().toDateString()
+                    };
+                    wrongAttempts = {};
+                } else {
+                    stats = loadedStats;
+                }
+            }
+            
+            if (savedWrongAttempts && isSameDay(stats.date, new Date())) {
+                wrongAttempts = JSON.parse(savedWrongAttempts);
+            } else {
+                wrongAttempts = {};
+            }
+
+            // 누적 오답 데이터 불러오기
+            if (savedCumulativeWrong) {
+                cumulativeWrongData = JSON.parse(savedCumulativeWrong);
+            } else {
+                cumulativeWrongData = {};
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('englishPracticeSentences', JSON.stringify(sentences));
+            localStorage.setItem('englishPracticeStats', JSON.stringify(stats));
+            localStorage.setItem('englishPracticeWrongAttempts', JSON.stringify(wrongAttempts));
+            localStorage.setItem('englishPracticeCumulativeWrong', JSON.stringify(cumulativeWrongData));
+        }
+
+        function normalizeText(text) {
+            let normalized = text.toLowerCase()
+                                 .replace(/[^\w\s']/g, '')
+                                 .replace(/\s+/g, ' ')
+                                 .trim();
+            
+            const contractions = {
+                "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is", 
+                "it's": "it is", "we're": "we are", "they're": "they are", "that's": "that is",
+                "there's": "there is", "here's": "here is", "what's": "what is", "who's": "who is",
+                "where's": "where is", "when's": "when is", "why's": "why is", "how's": "how is",
+                "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have",
+                "could've": "could have", "should've": "should have", "would've": "would have",
+                "might've": "might have", "must've": "must have", "i'll": "i will", "you'll": "you will",
+                "he'll": "he will", "she'll": "she will", "it'll": "it will", "we'll": "we will",
+                "they'll": "they will", "that'll": "that will", "i'd": "i would", "you'd": "you would",
+                "he'd": "he would", "she'd": "she would", "it'd": "it would", "we'd": "we would",
+                "they'd": "they would", "don't": "do not", "doesn't": "does not", "didn't": "did not",
+                "won't": "will not", "wouldn't": "would not", "shouldn't": "should not",
+                "couldn't": "could not", "can't": "cannot", "mustn't": "must not", "needn't": "need not",
+                "daren't": "dare not", "isn't": "is not", "aren't": "are not", "wasn't": "was not",
+                "weren't": "were not", "haven't": "have not", "hasn't": "has not", "hadn't": "had not",
+                "gonna": "going to", "wanna": "want to", "gotta": "got to", "hafta": "have to",
+                "kinda": "kind of", "sorta": "sort of", "lemme": "let me", "gimme": "give me",
+                "dunno": "do not know", "ain't": "am not", "let's": "let us", "ma'am": "madam",
+                "o'clock": "of the clock", "ne'er": "never", "e'er": "ever", "o'er": "over",
+                "'cause": "because", "cos": "because", "cuz": "because", "'til": "until",
+                "'bout": "about", "'round": "around"
+            };
+            
+            Object.keys(contractions).forEach(contraction => {
+                const regex = new RegExp('\\b' + contraction.replace(/'/g, "'?") + '\\b', 'gi');
+                normalized = normalized.replace(regex, contractions[contraction]);
+            });
+            
+            normalized = normalized.replace(/'/g, '');
+            
+            return normalized;
+        }
+
+        function checkSimilarity(userInput, correctAnswers) {
+            const normalizedInput = normalizeText(userInput);
+            
+            if (!normalizedInput) return false;
+
+            for (let answer of correctAnswers) {
+                if (normalizeText(answer) === normalizedInput) {
+                    return true;
+                }
+            }
+
+            const inputWords = normalizedInput.split(' ');
+            
+            for (let answer of correctAnswers) {
+                const answerWords = normalizeText(answer).split(' ');
+                
+                const hasAllKeyWords = answerWords.every(word => 
+                    word.length <= 2 || inputWords.includes(word)
+                );
+                
+                if (hasAllKeyWords && Math.abs(inputWords.length - answerWords.length) <= 2) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        function checkAnswer(index) {
+            const input = document.getElementById('input-' + index);
+            const feedback = document.getElementById('feedback-' + index);
+            const userAnswer = input.value.trim();
+
+            if (!userAnswer) {
+                feedback.innerHTML = '<div class="feedback incorrect">답을 입력해주세요!</div>';
+                return;
+            }
+
+            if (!wrongAttempts[index]) {
+                wrongAttempts[index] = 0;
+            }
+
+            const isCorrect = checkSimilarity(userAnswer, sentences[index].answers);
+
+            if (isCorrect) {
+                input.classList.remove('incorrect');
+                input.classList.add('correct');
+                feedback.innerHTML = '<div class="feedback correct">✅ 정답입니다! 훌륭해요!</div><div class="sample-answer"><div class="sample-answer-title">다른 정답 예시:</div>' + sentences[index].answers.join('<br>') + '</div>';
+                stats.correct++;
+                wrongAttempts[index] = 0;
+
+                // 누적 데이터에서 정답 시도 기록
+                const sentenceKey = sentences[index].korean + '|' + sentences[index].answers[0];
+                if (!cumulativeWrongData[sentenceKey]) {
+                    cumulativeWrongData[sentenceKey] = {
+                        korean: sentences[index].korean,
+                        english: sentences[index].answers[0],
+                        wrongCount: 0,
+                        totalAttempts: 0
+                    };
+                }
+                cumulativeWrongData[sentenceKey].totalAttempts++;
+            } else {
+                input.classList.remove('correct');
+                input.classList.add('incorrect');
+                wrongAttempts[index]++;
+                
+                // 누적 오답 데이터 업데이트
+                const sentenceKey = sentences[index].korean + '|' + sentences[index].answers[0];
+                if (!cumulativeWrongData[sentenceKey]) {
+                    cumulativeWrongData[sentenceKey] = {
+                        korean: sentences[index].korean,
+                        english: sentences[index].answers[0],
+                        wrongCount: 0,
+                        totalAttempts: 0
+                    };
+                }
+                cumulativeWrongData[sentenceKey].wrongCount++;
+                cumulativeWrongData[sentenceKey].totalAttempts++;
+                
+                if (wrongAttempts[index] >= 5) {
+                    const otherAnswers = sentences[index].answers.slice(1);
+                    const otherAnswersHtml = otherAnswers.length > 0 ? '<br><br><div class="sample-answer-title">다른 정답 예시:</div>' + otherAnswers.join('<br>') : '<br>추가 예시가 없습니다.';
+                    feedback.innerHTML = '<div class="feedback incorrect">❌ 5번 이상 틀리셨어요. 정답을 확인하세요!</div><div class="sample-answer"><div class="sample-answer-title">정답:</div>' + sentences[index].answers[0] + otherAnswersHtml + '</div>';
+                } else {
+                    feedback.innerHTML = '<div class="feedback incorrect">❌ 다시 한번 시도해보세요! (' + wrongAttempts[index] + '/5)<br>힌트: 문법과 어순을 다시 확인해보세요.</div>';
+                }
+                stats.incorrect++;
+            }
+
+            updateStats();
+            saveData();
+        }
+
+        function updateStats() {
+            stats.date = new Date().toDateString();
+            
+            document.getElementById('correct-count').textContent = stats.correct;
+            document.getElementById('incorrect-count').textContent = stats.incorrect;
+            const total = stats.correct + stats.incorrect;
+            const accuracy = total > 0 ? Math.round((stats.correct / total) * 100) : 0;
+            document.getElementById('accuracy').textContent = accuracy + '%';
+        }
+
+        function addNewSentence() {
+            const koreanInput = document.getElementById('new-korean');
+            const englishInput = document.getElementById('new-english');
+            
+            const korean = koreanInput.value.trim();
+            const english = englishInput.value.trim();
+
+            if (!korean || !english) {
+                alert('한국어와 영어 문장을 모두 입력해주세요!');
+                return;
+            }
+
+            sentences.push({
+                korean: korean,
+                answers: [english]
+            });
+
+            koreanInput.value = '';
+            englishInput.value = '';
+            
+            saveData();
+            renderPracticeItems();
+        }
+
+        function showWrongAnswerReport() {
+            const reportModal = document.getElementById('reportModal');
+            const reportContent = document.getElementById('reportContent');
+            
+            // 누적 오답 데이터를 오답률 기준으로 정렬
+            const sortedData = Object.values(cumulativeWrongData)
+                .filter(data => data.wrongCount > 0)
+                .sort((a, b) => {
+                    const ratioA = a.wrongCount / a.totalAttempts;
+                    const ratioB = b.wrongCount / b.totalAttempts;
+                    if (ratioB !== ratioA) return ratioB - ratioA;
+                    return b.wrongCount - a.wrongCount;
+                })
+                .slice(0, 10); // 상위 10개만
+            
+            if (sortedData.length === 0) {
+                reportContent.innerHTML = '<div class="no-data">아직 오답 데이터가 없습니다.<br>문제를 풀어보세요!</div>';
+            } else {
+                let htmlContent = '';
+                
+                sortedData.forEach((data, index) => {
+                    const wrongRatio = Math.round((data.wrongCount / data.totalAttempts) * 100);
+                    const rankEmoji = index < 3 ? ['🥇', '🥈', '🥉'][index] : (index + 1) + '.';
+                    
+                    htmlContent += '<div class="report-item">';
+                    htmlContent += '<div class="report-rank">' + rankEmoji + ' 순위</div>';
+                    htmlContent += '<div class="report-korean">' + data.korean + '</div>';
+                    htmlContent += '<div class="report-english">정답: ' + data.english + '</div>';
+                    htmlContent += '<div class="report-stats">오답률: ' + wrongRatio + '% (틀린 횟수: ' + data.wrongCount + '회 / 총 시도: ' + data.totalAttempts + '회)</div>';
+                    htmlContent += '</div>';
+                });
+                
+                reportContent.innerHTML = htmlContent;
+            }
+            
+            reportModal.style.display = 'flex';
+        }
+
+        function closeReport() {
+            document.getElementById('reportModal').style.display = 'none';
+        }
+
+        // 모달 외부 클릭 시 닫기
+        document.getElementById('reportModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeReport();
+            }
+        });
+
+        function toggleMenu(index) {
+            // 다른 열린 메뉴들 모두 닫기
+            const allMenus = document.querySelectorAll('.menu-dropdown');
+            allMenus.forEach(function(menu) {
+                if (menu.id !== 'menu-' + index) {
+                    menu.classList.remove('show');
+                }
+            });
+
+            // 현재 메뉴 토글
+            const menu = document.getElementById('menu-' + index);
+            menu.classList.toggle('show');
+        }
+
+        // 문서 클릭 시 메뉴 닫기
+        document.addEventListener('click', function(e) {
+            if (!e.target.matches('.menu-btn') && !e.target.closest('.menu-dropdown')) {
+                const allMenus = document.querySelectorAll('.menu-dropdown');
+                allMenus.forEach(function(menu) {
+                    menu.classList.remove('show');
+                });
+            }
+        });
+
+        function toggleUsageGuide() {
+            const toggle = document.querySelector('.usage-toggle');
+            const content = document.querySelector('.usage-content');
+            
+            toggle.classList.toggle('collapsed');
+            content.classList.toggle('hidden');
+        }
+
+        function deleteSentence(index) {
+            if (confirm('이 문장을 삭제하시겠습니까?')) {
+                sentences.splice(index, 1);
+                const newWrongAttempts = {};
+                Object.keys(wrongAttempts).forEach(key => {
+                    const keyIndex = parseInt(key);
+                    if (keyIndex < index) {
+                        newWrongAttempts[keyIndex] = wrongAttempts[keyIndex];
+                    } else if (keyIndex > index) {
+                        newWrongAttempts[keyIndex - 1] = wrongAttempts[keyIndex];
+                    }
+                });
+                wrongAttempts = newWrongAttempts;
+                
+                saveData();
+                renderPracticeItems();
+            }
+        }
+
+        function editSentence(index) {
+            const sentence = sentences[index];
+            const practiceItem = document.querySelectorAll('.practice-item')[index];
+            
+            practiceItem.innerHTML = '<div class="edit-form"><h4>문장 수정</h4><input type="text" id="edit-korean-' + index + '" value="' + sentence.korean + '" placeholder="한국어 문장"><input type="text" id="edit-english-' + index + '" value="' + sentence.answers[0] + '" placeholder="영어 정답"><div><button class="save-btn" onclick="saveSentence(' + index + ')">저장</button><button class="cancel-btn" onclick="renderPracticeItems()">취소</button></div></div>';
+        }
+
+        function saveSentence(index) {
+            const koreanInput = document.getElementById('edit-korean-' + index);
+            const englishInput = document.getElementById('edit-english-' + index);
+            
+            const korean = koreanInput.value.trim();
+            const english = englishInput.value.trim();
+            
+            if (!korean || !english) {
+                alert('한국어와 영어 문장을 모두 입력해주세요!');
+                return;
+            }
+            
+            sentences[index].korean = korean;
+            sentences[index].answers = [english];
+            
+            wrongAttempts[index] = 0;
+            
+            saveData();
+            renderPracticeItems();
+            alert('문장이 수정되었습니다!');
+        }
+
+        function renderPracticeItems() {
+            const container = document.getElementById('practice-container');
+            container.innerHTML = '';
+
+            sentences.forEach(function(sentence, index) {
+                const practiceItem = document.createElement('div');
+                practiceItem.className = 'practice-item';
+                practiceItem.innerHTML = '<div class="korean-text">' + sentence.korean + '</div><div class="input-container"><input type="text" class="english-input" id="input-' + index + '" placeholder="영어로 번역해보세요..." onkeypress="if(event.key===\'Enter\') checkAnswer(' + index + ')"></div><button class="check-btn" onclick="checkAnswer(' + index + ')">확인하기</button><div class="sentence-controls"><button class="menu-btn" onclick="toggleMenu(' + index + ')">⋯</button><div class="menu-dropdown" id="menu-' + index + '"><div class="menu-item edit" onclick="editSentence(' + index + ')">✏️ 수정</div><div class="menu-item delete" onclick="deleteSentence(' + index + ')">🗑️ 삭제</div></div></div><div id="feedback-' + index + '"></div>';
+                container.appendChild(practiceItem);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            renderPracticeItems();
+            updateStats();
+        });
+    </script>
+</body>
+</html>
